@@ -9,15 +9,15 @@ from inference import tag_all_test
 def main():
     parser = argparse.ArgumentParser(description="Generate competition tagged files from trained models.")
     parser.add_argument("--sid", help="student ID")
-    parser.add_argument("--model_number", help="Which model to use for tagging (1 or 2)", type=int, choices=[1, 2], default=1)
-    parser.add_argument("--threshold", help="Threshold for feature selection", type=int, default=1)
+    parser.add_argument("--model_number", "--model", help="Which model to use for tagging (1 or 2)", type=int, choices=[1, 2], default=1)
+    parser.add_argument("--threshold", help="Feature-selection threshold (default: 10 for model 1, 15 for model 2)", type=int, default=None)
     parser.add_argument("--lam", help="L2 regularization parameter", type=float, default=1)
 
     args = parser.parse_args()
-    
+
     sid = f"{args.sid}"
     model_number = args.model_number
-    threshold = args.threshold
+    threshold = args.threshold if args.threshold is not None else (15 if model_number == 2 else 10)
     lam = args.lam
     trained_models_dir = "trained_models"
     
@@ -37,7 +37,6 @@ def main():
         optimal_params, feature2id = pickle.load(f)
     pre_trained_weights = optimal_params[0]
 
-    print(pre_trained_weights)
     tag_all_test(test_path, pre_trained_weights, feature2id, predictions_path, tagged=False)
 
 

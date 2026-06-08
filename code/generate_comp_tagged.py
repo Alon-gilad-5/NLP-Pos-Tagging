@@ -12,7 +12,7 @@ def load_model(weights_path):
 def main():
     parser = argparse.ArgumentParser(description="Generate competition tagged files from trained models.")
     parser.add_argument("--sid", help="student ID")
-    parser.add_argument("--model_number", help="Which model to use for tagging (1 or 2)", type=int, choices=[1, 2], default=1)
+    parser.add_argument("--model_number", "--model", help="Which model to use for tagging (1 or 2)", type=int, choices=[1, 2], default=1)
     args = parser.parse_args()
 
     sid = f"{args.sid}"
